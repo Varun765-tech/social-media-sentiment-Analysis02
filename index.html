@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Social Media Sentiment — Neon Analytics</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app" id="app">
+    <!-- Left: Typeform-like input -->
+    <section class="panel panel--left" aria-labelledby="title">
+      <div class="brand">
+        <div class="logo">SMA</div>
+        <h1 id="title">Social Media Sentiment</h1>
+        <p class="subtitle">Paste a post, tweet or comment — get instant sentiment insights.</p>
+      </div>
+
+      <div class="card card--form" id="formCard" role="form" aria-live="polite">
+        <div class="steps" id="steps">
+          <div class="step active">1</div>
+        </div>
+
+        <div class="form-stage" id="stage1">
+          <label class="big-label" for="userInput">Write a social post, comment or tweet</label>
+          <textarea id="userInput" placeholder="e.g. I love this update — camera is fantastic!" rows="4" autofocus></textarea>
+
+          <div class="hint">Pro-tip: add emojis or exclamation marks to influence tone detection.</div>
+
+          <div class="controls">
+            <button class="btn btn-primary" id="analyzeBtn">Analyze</button>
+            <button class="btn btn-ghost" id="examplesBtn">Examples</button>
+            <button class="btn btn-ghost" id="clearBtn">Clear</button>
+          </div>
+
+          <div id="resultBox" class="result-box hidden" aria-live="polite">
+            <div class="result-summary">
+              <div class="emoji" id="resultEmoji">😐</div>
+              <div class="result-text" id="resultLabel">Neutral</div>
+            </div>
+            <div class="result-details">
+              <div>Score: <span id="scoreVal">0</span></div>
+              <div>Top words: <span id="topWords">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="micro">
+        <small>Neon demo • Dark theme • Fast client-side analysis</small>
+      </footer>
+    </section>
+
+    <!-- Right: analytics -->
+    <aside class="panel panel--right" aria-hidden="false">
+      <div class="visual-header">
+        <div class="bg-image" aria-hidden="true"></div>
+        <div class="visual-title">Live Analytics</div>
+      </div>
+
+      <div class="analytics">
+        <div class="charts">
+          <canvas id="barChart" aria-label="Sentiment counts" role="img"></canvas>
+          <canvas id="pieChart" aria-label="Sentiment distribution" role="img"></canvas>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-value" id="totals">0</div>
+            <div class="stat-label">Total</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="positiveCount">0</div>
+            <div class="stat-label">Positive</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="negativeCount">0</div>
+            <div class="stat-label">Negative</div>
+          </div>
+
+          <div id="loader" class="loader" title="Analyzing" aria-hidden="true"></div>
+        </div>
+
+        <div class="log-title">Recent Inputs</div>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

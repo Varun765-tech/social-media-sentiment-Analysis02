@@ -1,0 +1,134 @@
+:root{
+  --bg-dark:#03061a;
+  --panel:#071122;
+  --accent:#00e6ff;
+  --accent2:#ff8f4b;
+  --glass: rgba(255,255,255,0.03);
+  --muted: rgba(255,255,255,0.65);
+  --card-radius: 14px;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg-dark);color:#fff}
+
+/* background hero image (your provided download.jpg) */
+.bg-image {
+  position:absolute; inset:0;
+  background-image: url('download.jpg');
+  background-size:cover; background-position:center;
+  filter: contrast(120%) saturate(120%) blur(1px) brightness(0.45);
+  transform: scale(1.02);
+  border-radius:12px;
+}
+
+/* layout */
+.app {
+  min-height:100%;
+  display:grid;
+  grid-template-columns: 1fr 520px;
+  gap:26px;
+  padding:36px;
+  align-items:flex-start;
+}
+
+
+/* panels */
+.panel{
+  border-radius:var(--card-radius);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 10px 40px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+  padding:20px;
+}
+
+/* left */
+.panel--left { padding:32px; display:flex; flex-direction:column; gap:14px; }
+.brand{ display:flex; gap:12px; align-items:center;}
+.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#7b5cff);display:grid;place-items:center;font-weight:700;color:#001;box-shadow:0 10px 30px rgba(0,230,255,0.06)}
+h1{margin:0;font-size:26px}
+.subtitle{margin:0;color:var(--muted);font-size:13px}
+
+/* form card */
+.card--form{ margin-top:8px; padding:18px; border-radius:12px;}
+.big-label{display:block;font-weight:600;margin-bottom:8px;color:#e9fbff}
+textarea#userInput{
+  width:100%; min-height:120px; padding:16px; font-size:15px; border-radius:12px;
+  border:1px solid rgba(255,255,255,0.03); background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color:#fff; resize:vertical; outline:none; transition: box-shadow .18s, transform .18s;
+}
+textarea#userInput:focus{ box-shadow:0 12px 40px rgba(0,230,255,0.06); transform:translateY(-4px)}
+
+/* controls */
+.controls{ display:flex; gap:10px; margin-top:14px; align-items:center}
+.btn{ padding:10px 16px; border-radius:10px; border:0; cursor:pointer; font-weight:600 }
+.btn-primary{ background: linear-gradient(90deg,var(--accent),#7b5cff); color:#001; box-shadow:0 10px 30px rgba(0,230,255,0.05)}
+.btn-ghost{ background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.03)}
+
+/* hints & result */
+.hint{ color:var(--muted); font-size:13px; margin-top:8px}
+.result-box{ margin-top:14px; padding:14px; border-radius:12px; background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01))}
+.result-summary{ display:flex; gap:12px; align-items:center}
+.emoji{ width:64px;height:64px;border-radius:12px;display:grid;place-items:center;font-size:34px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); box-shadow:0 12px 30px rgba(0,0,0,0.6)}
+.result-text{ font-size:20px; font-weight:700}
+.result-details{ color:var(--muted); margin-top:8px}
+
+/* right panel style */
+.panel--right{
+  position:relative;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  height:auto;
+  max-height:none;
+  overflow:visible;
+}
+
+.visual-header{ position:relative; height:120px; border-radius:12px; overflow:hidden; margin-bottom:6px}
+.visual-title{ position:absolute; left:18px; bottom:14px; font-weight:700; font-size:18px; z-index:3}
+
+/* charts */
+.charts{ display:flex; gap:12px; justify-content:space-between; align-items:center}
+.charts canvas{
+  width:100%;
+  max-width:100%;
+  height:auto;
+  aspect-ratio: 1 / 1;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+  padding:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* stats row */
+.stats-row{ display:flex; gap:12px; align-items:center; margin-top:8px}
+.stat{ background:var(--glass); padding:10px 14px; border-radius:10px; text-align:center; min-width:86px}
+.stat-value{ font-weight:700; font-size:18px}
+.stat-label{ color:var(--muted); font-size:12px}
+
+/* loader */
+.loader{ width:36px;height:36px;border-radius:50%;border:3px solid rgba(255,255,255,0.06);border-top-color:var(--accent);animation:spin 1s linear infinite; display:none}
+@keyframes spin{ to{ transform:rotate(360deg) }}
+
+/* chat log */
+.log-title{ color:var(--muted); margin-top:14px}
+.chat-log{ margin-top:8px; background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01)); padding:12px;border-radius:12px;min-height:160px;max-height:260px;overflow:auto}
+.chat-item{ display:flex; gap:10px; align-items:flex-start; margin-bottom:10px}
+.chat-bubble{ padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.02); color:var(--muted); max-width:80%; font-size:14px}
+.chat-tag{ display:inline-block; margin-left:10px; font-weight:700; font-size:12px}
+
+/* utility */
+.hidden{ display:none !important}
+
+/* responsive */
+@media (max-width:1100px){
+  .app{ grid-template-columns: 1fr; padding:18px }
+  .panel--right{ order:2; height:auto }
+  .panel--left{ order:1 }
+  .charts{ flex-direction:column; align-items:center }
+  .charts canvas{ max-width:100%; width:100%; height:240px }
+}
+.analytics {
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
